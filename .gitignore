@@ -1,0 +1,15 @@
+# Streamlit secrets (CRITICAL: Keeps your API keys private)
+.streamlit/secrets.toml
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# OS generated files
+.DS_Store
+Thumbs.db
