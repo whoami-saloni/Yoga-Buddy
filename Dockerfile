@@ -1,27 +1,20 @@
 FROM python:3.12-slim
 
-WORKDIR /app
-
-
-# Step 3: Install only what is strictly necessary
+# Required for OpenCV and other ML libraries
 RUN apt-get update && apt-get install -y \
     build-essential \
-    curl \
-    git \
+    libgl1-mesa-glx \
     && rm -rf /var/lib/apt/lists/*
 
+WORKDIR /app
 
-
-# Copy only requirements first to leverage Docker cache
+# Copy requirements first for faster builds
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application code
+# Copy all files (Ensure Yoga Data.xlsx is in your GitHub root)
 COPY . .
 
-# Cloud Run defaults to 8080. Streamlit must match this.
-EXPOSE 8080
-
-# Use the shell form of CMD to allow environment variable expansion
-# This ensures Streamlit listens on the port GCP provides
-CMD streamlit run app.py --server.port=8080 --server.address=0.0.0.0
+# IMPORTANT: Cloud Run injects a PORT environment variable (usually 8080)
+# This command tells Streamlit to listen specifically on that port
+CMD streamlit run app.py --server.port=${PORT:-8080} --server.address=0.0.0.0
