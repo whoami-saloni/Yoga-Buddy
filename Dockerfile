@@ -2,13 +2,13 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+
+# Step 3: Install only what is strictly necessary
 RUN apt-get update && apt-get install -y \
     build-essential \
     curl \
-    software-properties-common \
     git \
     && rm -rf /var/lib/apt/lists/*
-
 COPY . .
 
 RUN pip3 install -r requirements.txt
