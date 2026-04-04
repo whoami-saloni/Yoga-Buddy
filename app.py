@@ -26,21 +26,21 @@ def main():
             top_k=5
             )
         
-        if results is None or len(results) == 0:
-            st.error("No suitable yoga poses found.")
-        else:
-            st.success("Recommended Yoga Poses:")
+            if results is None or len(results) == 0:
+               st.error("No suitable yoga poses found.")
+            else:
+               st.success("Recommended Yoga Poses:")
             # Create a list of columns based on the number of results
-            cols = st.columns(len(results))
+               cols = st.columns(len(results))
     
     # Use zip to iterate through columns and dataframe rows simultaneously
-            for i, (_, row) in enumerate(results.iterrows()):
-             with cols[i]:
-                query1 = f"{row['AName']} +yoga tutorials"
-                video_url, thumbnail_url = get_youtube_video(query1) # Updated call
-                st.subheader(row["AName"])
+               for i, (_, row) in enumerate(results.iterrows()):
+                with cols[i]:
+                 query1 = f"{row['AName']} +yoga tutorials"
+                 video_url, thumbnail_url = get_youtube_video(query1) # Updated call
+                 st.subheader(row["AName"])
     
-                if thumbnail_url and video_url:
+                 if thumbnail_url and video_url:
         # Wrapping the image in an <a> tag to make it a clickable link
                     clickable_image_html = f"""
                         <a href="{video_url}" target="_blank">
@@ -52,15 +52,12 @@ def main():
    
                     st.markdown("---")
 
-# -------------------------------
-# LOAD DATA (CACHE for speed)
-# -------------------------------
+
+
 @st.cache_data
 def load_data():
-    data = data_preprocessing("Yoga Data.xlsx")
-    return data
-
-
+    # Ensure "Yoga Data.xlsx" is in the same folder as app.py in GitHub
+    return data_preprocessing("Yoga Data.xlsx")
 
 
 
