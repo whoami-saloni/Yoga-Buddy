@@ -1,20 +1,25 @@
 FROM python:3.12-slim
 
-# Required for OpenCV and other ML libraries
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libgl1-mesa-glx \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
-# Copy requirements first for faster builds
+# Install updated system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    git \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy all files (Ensure Yoga Data.xlsx is in your GitHub root)
+# Copy the rest of your Yoga_Buddy files
 COPY . .
 
-# IMPORTANT: Cloud Run injects a PORT environment variable (usually 8080)
-# This command tells Streamlit to listen specifically on that port
+# Set the port for Cloud Run
+EXPOSE 8080
+
+# Use the shell form to ensure the $PORT variable is used
 CMD streamlit run app.py --server.port=${PORT:-8080} --server.address=0.0.0.0

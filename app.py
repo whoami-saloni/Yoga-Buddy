@@ -57,7 +57,7 @@ def main():
 # -------------------------------
 @st.cache_data
 def load_data():
-    data = data_preprocessing("/Users/salonisahal/Yoga_Buddy/Yoga Data.xlsx")
+    data = data_preprocessing("Yoga Data.xlsx")
     return data
 
 
