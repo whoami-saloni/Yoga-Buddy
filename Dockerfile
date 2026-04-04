@@ -9,10 +9,19 @@ RUN apt-get update && apt-get install -y \
     curl \
     git \
     && rm -rf /var/lib/apt/lists/*
+
+
+
+# Copy only requirements first to leverage Docker cache
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of the application code
 COPY . .
 
-RUN pip3 install -r requirements.txt
+# Cloud Run defaults to 8080. Streamlit must match this.
+EXPOSE 8080
 
-EXPOSE 8501
-
-ENTRYPOINT ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# Use the shell form of CMD to allow environment variable expansion
+# This ensures Streamlit listens on the port GCP provides
+CMD streamlit run app.py --server.port=8080 --server.address=0.0.0.0
